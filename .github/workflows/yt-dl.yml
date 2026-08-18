@@ -69,12 +69,10 @@ jobs:
 
                 echo "$YTDLP_COOKIES" > cookie.txt
 
-                QUALITY=""
-                
-                # QUALITY="[height<=720]"
+                QUALITY="[height<=1080]"
               
                 yt-dlp \
-                    -f "bestvideo${QUALITY}[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/bestvideo[ext=mp4]+bestaudio[ext=m4a]/best${QUALITY}" \
+                    -f "bestvideo${QUALITY}[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/bestvideo[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/best${QUALITY}[ext=mp4]" \
                     --no-playlist \
                     --merge-output-format mp4 \
                     --postprocessor-args "merger:-movflags +faststart" \
