@@ -72,7 +72,7 @@ jobs:
                 QUALITY="[height<=1080]"
               
                 yt-dlp \
-                    -f "bestvideo${QUALITY}[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/bestvideo[vcodec^=avc1][ext=mp4]+bestaudio[ext=m4a]/best${QUALITY}[ext=mp4]" \
+                    -f "bestvideo${QUALITY}[vcodec^=avc1]+bestaudio/bestvideo${QUALITY}+bestaudio/best${QUALITY}/best" \
                     --no-playlist \
                     --merge-output-format mp4 \
                     --postprocessor-args "merger:-movflags +faststart" \
