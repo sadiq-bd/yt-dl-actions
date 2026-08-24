@@ -75,7 +75,7 @@ jobs:
                     -f "bestvideo${QUALITY}[vcodec^=avc1]+bestaudio/bestvideo${QUALITY}+bestaudio/best${QUALITY}/best" \
                     --no-playlist \
                     --merge-output-format mp4 \
-                    --postprocessor-args "merger:-movflags +faststart" \
+                    # --postprocessor-args "merger:-movflags +faststart" \
                     --cookies cookie.txt \
                     -o "%(title).150B [%(id)s].%(ext)s" \
                     "$DWNLD_URL" >> "$LOG_FILE" 2>&1 || export YT_ERR=1
